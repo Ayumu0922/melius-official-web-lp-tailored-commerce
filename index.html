@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f2f0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f2f0'/%3E%3Cpath d='M7 23 15 7h2l8 16h-4l-1.6-3.4h-6.8L11 23H7Zm7-6.7h4L16 12l-2 4.3Z' fill='%23060606'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        try {
+          var key = 'melius-official-web-lp-tailored-commerce-theme';
+          var localeKey = 'melius-official-web-lp-tailored-commerce-locale';
+          var params = new URLSearchParams(window.location.search);
+          var requestedLocale = params.get('locale') || params.get('lang') || params.get('language') || params.get('melius_locale');
+          var requestedTheme = params.get('theme') || params.get('themeMode') || params.get('colorScheme') || params.get('melius_theme');
+          var locale = requestedLocale === 'ja' || requestedLocale === 'en' ? requestedLocale : localStorage.getItem(localeKey);
+          var stored = requestedTheme === 'light' || requestedTheme === 'dark' || requestedTheme === 'system' ? requestedTheme : localStorage.getItem(key);
+          var preference = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
+          document.documentElement.lang = locale === 'ja' ? 'ja' : 'en';
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePreference = preference;
+        } catch (error) {
+          document.documentElement.lang = 'en';
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.themePreference = 'system';
+        }
+      })();
+    </script>
+    <title>Atelier Varno Tailored Commerce</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+This is an official Melius UI-only template inspired by an Italian tailored fashion commerce home page.
+
+Preserve existing data-melius-ui-id and data-melius-ui-role values unless the user explicitly asks to rename visual editor metadata.
+Do not add data-melius-id, data-melius-form, data-melius-action, or data-melius-view in the template source by default.
+Do not add src/melius.app-spec.json, src/melius.client.ts, or src/melius.actions.ts to the template source.
+
+Keep the template close to the reference structure: announcement strip, sticky two-level commerce header, mobile search strip, full-width photographic hero, model/best-seller feature, split capsule image and copy, editorial product rail, latest arrivals rail, archive grid, brand story, personal shopper block, and compact newsletter footer.
+Replace brand, copy, product names, and imagery freely for generated apps. The baseline uses sample brand/copy and replaceable stock imagery, not protected third-party assets.
+The baseline is UI-only and includes Japanese/English copy switching plus explicit light/dark mode switching. Preserve the in-page language and theme toggles unless the generated app intentionally removes them. The selected language and theme should persist in localStorage and document.documentElement.lang / data-theme should stay in sync.
+
+If the user asks for saving data, forms connected to storage, runtime lists, auth, payments, notifications, cart behavior, or other platform behavior, add the required Melius App Spec and data-melius-* bindings during the generated app editing flow, not as part of the UI-only template baseline.
+Keep UI styling editable by the visual editor: use static Tailwind className strings on real HTML elements inside the template UI kit. Do not use style props, CSS-in-JS, cn/clsx/twMerge, or dynamic className construction.
+Keep forms visually complete, but treat them as presentational UI until Melius bindings are added later.
