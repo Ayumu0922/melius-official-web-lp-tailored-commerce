@@ -430,7 +430,14 @@ function Header({
             <TextButton type="button" onClick={onToggleLocale} data-melius-ui-id="desktop-language-toggle" data-melius-ui-role="button">
               {c.languageToggle}
             </TextButton>
-            <TextButton type="button" onClick={onToggleTheme} data-melius-ui-id="desktop-theme-toggle" data-melius-ui-role="button">
+            <TextButton
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Dark mode active' : 'Light mode active'}
+              aria-pressed="true"
+              data-melius-ui-id="desktop-theme-toggle"
+              data-melius-ui-role="button"
+            >
               {theme === 'dark' ? c.themeLight : c.themeDark}
             </TextButton>
           </div>
@@ -506,7 +513,15 @@ function MobileMenu({
         <button data-melius-ui-id="mobile-language-toggle" data-melius-ui-role="button" type="button" onClick={onToggleLocale} className="h-11 border-r border-current/12 bg-transparent text-center transition hover:text-[#ff5031]">
           {c.languageToggle}
         </button>
-        <button data-melius-ui-id="mobile-theme-toggle" data-melius-ui-role="button" type="button" onClick={onToggleTheme} className="h-11 bg-transparent text-center transition hover:text-[#ff5031]">
+        <button
+          data-melius-ui-id="mobile-theme-toggle"
+          data-melius-ui-role="button"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Dark mode active' : 'Light mode active'}
+          aria-pressed="true"
+          className="h-11 bg-transparent text-center transition hover:text-[#ff5031]"
+        >
           {theme === 'dark' ? c.themeLight : c.themeDark}
         </button>
       </div>
